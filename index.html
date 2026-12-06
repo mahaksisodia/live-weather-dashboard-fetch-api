@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search a city to see current weather and a five-day forecast.">
+  <meta name="theme-color" content="#0c1b34">
+  <title>Atmos — Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar container">
+    <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark">a</span>atmos<span class="brand-dot">.</span></a>
+    <span class="topbar-label"><span class="live-dot"></span> LIVE WEATHER DASHBOARD</span>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro">
+      <p class="eyebrow">YOUR WINDOW TO THE WEATHER</p>
+      <h1>Forecasts made<br><span>feel simple.</span></h1>
+      <p class="intro-copy">A little clarity for whatever the day brings. Search any city to explore the weather right now and the days ahead.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search weather by city">
+      <form id="search-form" class="search-form" novalidate>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="city-input">Enter a city name</label>
+        <input id="city-input" type="search" placeholder="Search for a city..." maxlength="80" autocomplete="off" spellcheck="false">
+        <button id="search-button" type="submit">Search <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Try a city like London, Tokyo or Pune.</p>
+    </section>
+
+    <section id="weather-content" class="weather-content" aria-label="Weather results" hidden>
+      <div class="location-heading">
+        <div>
+          <p class="eyebrow">CURRENT CONDITIONS</p>
+          <h2 id="location-name">—</h2>
+          <p id="local-date" class="local-date"></p>
+        </div>
+        <span class="location-chip"><span class="live-dot"></span> LIVE</span>
+      </div>
+
+      <article class="current-card">
+        <div class="current-main">
+          <div class="weather-symbol" id="current-symbol" aria-hidden="true">☼</div>
+          <div>
+            <p class="condition-label" id="current-condition">—</p>
+            <div class="temperature-line"><span id="current-temperature">—</span><sup>°C</sup></div>
+            <p class="feels-like">Feels like <span id="feels-like">—</span>°C</p>
+          </div>
+        </div>
+        <div class="current-divider"></div>
+        <div class="weather-metrics">
+          <div class="metric"><span class="metric-icon">↗</span><div><small>WIND SPEED</small><strong id="wind-speed">—</strong><em>km/h</em></div></div>
+          <div class="metric"><span class="metric-icon">◌</span><div><small>HUMIDITY</small><strong id="humidity">—</strong><em>%</em></div></div>
+          <div class="metric"><span class="metric-icon">⌁</span><div><small>PRECIPITATION</small><strong id="precipitation">—</strong><em>mm</em></div></div>
+        </div>
+      </article>
+
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <div class="forecast-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2 id="forecast-title">5-day forecast</h2></div>
+          <span class="forecast-caption">UP NEXT</span>
+        </div>
+        <div id="forecast-list" class="forecast-grid"></div>
+      </section>
+      <p class="data-credit">Weather data provided by Open-Meteo · Forecast updates when you search.</p>
+    </section>
+
+    <section id="welcome-state" class="welcome-state" aria-label="Welcome">
+      <div class="welcome-orbit"><span>☼</span></div>
+      <h2>Where to today?</h2>
+      <p>Search for a city to see its current conditions and five-day outlook.</p>
+      <div class="suggestions">
+        <button type="button" data-city="London">London</button>
+        <button type="button" data-city="Tokyo">Tokyo</button>
+        <button type="button" data-city="Pune">Pune</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© <span id="year"></span> ATMOS</span>
+    <span>MADE FOR THE DAYS AHEAD <span class="footer-star">✳</span></span>
+  </footer>
+</body>
+</html>
